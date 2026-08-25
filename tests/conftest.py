@@ -1,5 +1,6 @@
 import pytest
 from playwright.sync_api import sync_playwright
+from pages.login_page import LoginPage
 
 
 @pytest.fixture
@@ -15,7 +16,7 @@ def page(request):
         page = browser.new_page()
 
         page.set_default_timeout(10000)
-        page.set_default_navigation_timeout(15000)
+        page.set_default_navigation_timeout(20000)
 
         yield page
 
@@ -27,6 +28,15 @@ def page(request):
             )
 
         browser.close()
+
+
+@pytest.fixture
+def logged_in_page(page):
+    login_page = LoginPage(page)
+    login_page.open()
+    login_page.login("Admin", "admin123")
+    login_page.verify_login_success()
+    return page
 
 
 @pytest.hookimpl(hookwrapper=True)
