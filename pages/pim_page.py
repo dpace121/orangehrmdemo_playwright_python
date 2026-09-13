@@ -36,6 +36,11 @@ class PIMPage:
             "button", name="Yes, Delete"
         )
         
+        self.required_message = page.get_by_text(
+            "Required",
+            exact=True
+        )
+        
     def open(self):
         self.pim_menu_item.click()
         
@@ -49,6 +54,19 @@ class PIMPage:
 
     def verify_employee_added(self):
         expect(self.personal_details_heading).to_be_visible()
+
+    #Required Field Validation
+    def add_employee_without_required_fields(self):
+        self.add_button.click()
+        self.save_button.click()
+        
+    def verify_required_field_validation(self):
+        expect(
+            self.required_message
+        ).to_have_count(
+            2, 
+            timeout=10000
+        )
 
     def search_employee(self, name: str):
         self.employee_name_input.fill(name)

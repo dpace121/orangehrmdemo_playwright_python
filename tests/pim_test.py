@@ -110,3 +110,24 @@ def test_search_non_existing_employee(page: Page):
     
     #Verify employee not found
     pim_page.verify_employee_not_found()
+    
+def test_add_employee_required_fields(page: Page):
+
+    login_page = LoginPage(page)
+    pim_page = PIMPage(page)
+
+    # Login
+    login_page.open()
+    login_page.login(
+        "Admin",
+        "admin123"
+    )
+
+    # Open PIM
+    pim_page.open()
+
+    # Add Employee without entering required fields
+    pim_page.add_employee_without_required_fields()
+
+    # Verify required field validation
+    pim_page.verify_required_field_validation()
